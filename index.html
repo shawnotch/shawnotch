@@ -176,20 +176,20 @@ p { margin: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* The live nook: Now Playing, the Tray and the Calendar, rebuilt from the app's views in points (the stage is scaled as a whole). */
-.stage, .replica { color: #fff; }
+.stage, .replica, .mac-notch { color: #fff; }
 /* A plain reset, outranked by every button's own rule (the camera button and the page dots keep theirs). */
-:where(.stage, .replica) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-:is(.stage, .replica) button:focus-visible { outline: 2px solid #FF6FAE; outline-offset: 1px; border-radius: 999px; }
-:is(.stage, .replica) svg { display: block; }
+:where(.stage, .replica, .mac-notch) button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:is(.stage, .replica, .mac-notch) button:focus-visible { outline: 2px solid #FF6FAE; outline-offset: 1px; border-radius: 999px; }
+:is(.stage, .replica, .mac-notch) svg { display: block; }
 
 /* A record: the cover, its grooves, the label ring and the spindle hole (RecordDisc). */
 .disc { border-radius: 50%; background: #121212 var(--cover, none) center / cover no-repeat; overflow: hidden; transition: opacity 0.25s ease, transform 0.25s ease; }
 .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, #000 0 10.9%, rgba(255, 255, 255, 0.22) 10.9% 16.4%, transparent 16.4% 53.3%, rgba(0, 0, 0, 0.16) 53.3% 54.7%, transparent 54.7% 65.3%, rgba(0, 0, 0, 0.16) 65.3% 66.7%, transparent 66.7% 77.3%, rgba(0, 0, 0, 0.16) 77.3% 78.7%, transparent 78.7% 80%, rgba(255, 255, 255, 0.1) 80% 81.8%, rgba(0, 0, 0, 0.8) 81.8% 100%); }
 .disc.big { position: absolute; left: 29px; top: 16px; width: 110px; height: 110px; }
 .disc.changing { opacity: 0; transform: scale(0.9); }
-:is(.stage, .replica).paused .spins { animation-play-state: paused; }
-#arm, .replica .arm-swing { transform-box: view-box; transform-origin: 152px 20px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-.stage.paused #arm, .replica.paused .arm-swing { transform: rotate(-24deg); }
+:is(.stage, .replica, .mac-notch).paused .spins { animation-play-state: paused; }
+#arm, .replica .arm-swing, .mac-notch .arm-swing { transform-box: view-box; transform-origin: 152px 20px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.stage.paused #arm, .replica.paused .arm-swing, .mac-notch.paused .arm-swing { transform: rotate(-24deg); }
 
 /* AirPods' battery peek, in the closed notch */
 .peek { position: absolute; left: 445.5px; top: 0; width: 333px; height: 32px; max-width: none; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
@@ -234,8 +234,8 @@ p { margin: 0; }
 .controls .play { width: 34px; height: 34px; background: #fff; color: #000; }
 .controls .play:hover { background: #fff; transform: scale(1.06); }
 .controls .play svg { width: 16px; height: 16px; }
-.controls .play .pause-icon, :is(.stage, .replica).paused .controls .play .play-icon { display: block; }
-.controls .play .play-icon, :is(.stage, .replica).paused .controls .play .pause-icon { display: none; }
+.controls .play .pause-icon, :is(.stage, .replica, .mac-notch).paused .controls .play .play-icon { display: block; }
+.controls .play .play-icon, :is(.stage, .replica, .mac-notch).paused .controls .play .pause-icon { display: none; }
 
 /* The band right of the notch: the player's icon (or the level while it changes) and the volume wedge */
 .band { position: absolute; right: 37px; top: 0; height: 32px; display: flex; align-items: center; gap: 8px; }
@@ -571,8 +571,10 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 .mac-bar span { display: flex; gap: 18px; }
 .mac-bar b { font-weight: 700; }
 .mac-bar em { font-style: normal; }
-.mac-notch { position: absolute; left: 144px; top: 0; display: flex; width: 1224px; height: 152px; background: #000; clip-path: path('M0 0Q8 0 8 8L8 110.4C8 140.8 19.2 152 49.6 152L1174.4 152C1204.8 152 1216 140.8 1216 110.4L1216 8Q1216 0 1224 0Z'); }
-.mac-notch img { flex: none; height: 152px; width: auto; max-width: none; }
+.mac-notch { position: absolute; left: 144px; top: 0; display: flex; width: 1224px; height: 152px; background: #000; }
+.mac-notch img { flex: none; height: 152px; width: auto; max-width: none; position: relative; z-index: 1; }
+.mac-notch .page.np { position: relative; z-index: 1; flex: 0 0 544px; width: 544px; height: 152px; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+.mac-notch .page.np .edge-glow { display: none; }
 .parts { position: absolute; left: 50%; top: calc(14px + 152px * var(--k) + 36px); z-index: 2; display: grid; grid-template-columns: 340fr 544fr 340fr; width: calc(1224px * var(--k)); transform: translateX(-50%); }
 .part { position: relative; justify-self: center; display: grid; justify-items: center; gap: 4px; padding: 10px 16px 11px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(12, 8, 20, 0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #fff; cursor: pointer; transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease; }
 /* A line up to the part it names. */
@@ -728,14 +730,19 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 .pic.wide { width: min(94%, 544px); }
 .pic.side { width: min(80%, 380px); }
 .pic.strip { width: min(calc(var(--w) * 1.55px), 94%); --fr: 10; }
-.shot .pic img { position: static; transform: none; display: block; flex: 1 1 0; min-width: 0; height: auto; }
+.shot .pic img { position: relative; left: auto; top: auto; z-index: 1; transform: none; display: block; flex: 1 1 0; min-width: 0; height: auto; }
 .pic.cut { border-radius: 0; }
-/* Live pictures: Now Playing, the closed notch and the volume bars, copied from the notch at the top of the page and kept in step with it. Drawn in points and scaled to fit, like the notch; the picture underneath is for browsers without scripts. */
-.shot.is-live > img { visibility: hidden; }
+/* Live pictures: Now Playing, the closed notch, Liquid Glass, Both drawers and the volume bars, copied from the notch at the top of the page and kept in step with it. */
+.shot.is-live > img, .shot.is-live > .pic { visibility: hidden; }
 /* Liquid Glass and Both drawers: the open notch hung on a poster, for the glass to show it. The Liquid Glass track's is always glass. */
 .shot.wall { background: var(--poster) center 38% / cover; }
 /* Sized for a poster wall: clear of the card's rounded top corners. */
 .pic.glass-shot { width: min(calc(100% - 64px), calc(var(--w) * 1px)); }
+.live.glass-live { width: min(calc(100% - 64px), 544px); aspect-ratio: 544 / 152; }
+.live.both-live { width: min(calc(100% - 40px), 1224px); aspect-ratio: 1224 / 152; }
+.replica.both-replica { width: 1224px; height: 152px; display: flex; overflow: hidden; background: #000; }
+.shot .replica.both-replica > img { position: relative; left: auto; top: auto; z-index: 1; transform: none; flex: none; width: 340px; height: 152px; max-width: none; }
+.replica.both-replica > .page.np { position: relative; z-index: 1; flex: 0 0 544px; width: 544px; height: 152px; }
 .screens .see, .heads-up .see { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-decoration-color: var(--line-hi); text-underline-offset: 3px; cursor: pointer; }
 .screens .see:hover, .heads-up .see:hover { text-decoration-color: currentColor; }
 .live { position: absolute; top: 0; left: 50%; z-index: 1; transform: translateX(-50%); }
@@ -743,22 +750,26 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 .live.strip { width: min(calc(var(--w) * 1.55px), 94%); aspect-ratio: var(--w) / 32; }
 .replica { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--k, 1)); font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 .replica.np-live { width: 544px; height: 152px; overflow: hidden; background: #000; }
+.replica.np-live > .page { position: relative; z-index: 1; }
 .replica .edge-glow { display: none; }
-.replica.band-live { width: 166px; height: 32px; display: flex; align-items: center; justify-content: center; background: #000; border-radius: 10px; }
-.replica.band-live .band { position: static; }
+.replica.band-live { width: 166px; height: 32px; display: flex; align-items: center; justify-content: center; background: #000; border-radius: 10px; overflow: hidden; }
+.replica.band-live .band { position: static; right: auto; top: auto; }
 .replica.closed-live { width: 273px; height: 32px; cursor: pointer; }
-.closed-live .notch-shape { position: absolute; inset: 0; background: #000; transition: clip-path 0.38s cubic-bezier(0.3, 1.2, 0.5, 1); }
-.closed-live .wings-live { position: absolute; inset: 0; opacity: 0; }
+.closed-live .notch-shape { position: absolute; inset: 0; background: #000; }
+.closed-live .wings-live { position: absolute; inset: 0; z-index: 2; opacity: 0; }
 .closed-live.wings-on .wings-live { opacity: 1; transition: opacity 0.15s ease-out; }
 .closed-live .mini { position: absolute; left: 14.5px; top: 5.5px; width: 21px; height: 21px; }
 .closed-live canvas { position: absolute; left: 234px; top: 7px; width: 28px; height: 18px; }
 .live-note { position: absolute; left: 50%; top: calc(100% + 16px); transform: translateX(-50%); font: 500 12px/1 var(--mono); letter-spacing: 0.04em; color: var(--faint); white-space: nowrap; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
 .live.is-paused .live-note { opacity: 1; }
-/* Liquid Glass, for every notch on the page (the pictures, the live copies and the laptop at the top): the glass blurs what's behind it, in the widget colour (the album's with Music Mode on). */
-.pic.is-glass, .mac-notch.is-glass, .replica.is-glass, .closed-live .notch-shape.is-glass { background: var(--pic-tint, var(--glass-tint, rgba(26, 26, 28, 0.5))); -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); }
+/* Liquid Glass for preview notches: backdrop-filter lives on an inset border-radius .glass-bg layer so Safari/Chrome never paint an unclipped dark rectangular box outside the continuous notch corners. */
+.glass-bg { display: none; position: absolute; top: 0; bottom: 0; left: var(--g-inset, 8px); right: var(--g-inset, 8px); z-index: 0; border-radius: 0 0 var(--g-brx, 32px) var(--g-brx, 32px) / 0 0 var(--g-bry, 32px) var(--g-bry, 32px); background: var(--pic-tint, var(--glass-tint, rgba(26, 26, 28, 0.5))); -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); pointer-events: none; }
+.is-glass > .glass-bg { display: block; }
+.pic.is-glass, .mac-notch.is-glass, .replica.is-glass:not(.band-live), .closed-live .notch-shape.is-glass { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none !important; mask-image: none !important; clip-path: none !important; }
+.replica.band-live.is-glass { background: var(--glass-tint, rgba(26, 26, 28, 0.5)); -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); }
 .pic.is-glass:not(.cut) { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.34), inset 0 -6px 7px -6px rgba(255, 255, 255, 0.14); }
 /* The widgets' light edge along the open notch's bottom, as the notch at the top draws it (.rim). */
-.pic-rim { position: absolute; left: 0; top: 0; z-index: 1; width: 100%; height: 100%; overflow: visible; mix-blend-mode: plus-lighter; pointer-events: none; display: none; }
+.pic-rim { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; mix-blend-mode: plus-lighter; pointer-events: none; display: none; }
 .is-glass > .pic-rim { display: block; }
 .detail .text { display: grid; justify-items: start; gap: 10px; padding: 26px 28px 28px; }
 .detail h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); font-weight: 750; line-height: 1.1; letter-spacing: -0.025em; }
@@ -902,12 +913,161 @@ footer nav a:hover { color: var(--ink); }
   50% { transform: translate3d(var(--sway), 50vh, 0); }
   to { transform: translate3d(var(--drift), calc(100vh + 12px), 0); }
 }
-.christmas .button.primary, .christmas .mb-download { position: relative; }
-.christmas .button.primary::before, .christmas .mb-download::before, .christmas .showcase::after { content: ""; position: absolute; pointer-events: none; background: var(--snow); -webkit-mask: var(--snowcap) repeat-x 0 0 / auto 100%; mask: var(--snowcap) repeat-x 0 0 / auto 100%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.25)); }
-.christmas .button.primary::before { left: 14px; right: 14px; top: -9px; height: 16px; border-radius: 12px 12px 4px 4px; -webkit-mask-position: -40px 0; mask-position: -40px 0; }
-.christmas .mb-download::before { left: 6px; right: 6px; top: -6px; height: 11px; border-radius: 8px 8px 3px 3px; -webkit-mask-position: -120px 0; mask-position: -120px 0; }
-.christmas .showcase::after { left: 0; right: 0; top: -13px; height: 26px; z-index: 1; border-radius: 30px 30px 8px 8px / 22px 22px 8px 8px; }
-@media (prefers-reduced-motion: reduce) { .christmas .snowfall { display: none; } }
+/* Option A — Unique per-box 3D sculpted snowbanks: thick, lush drifts proportional to each box's size, wrapping rounded shoulders and accumulating slowly from 0 to max depth while snowfall continues. */
+.christmas .button,
+.christmas .mb-download,
+.christmas .mm-note,
+.christmas .heads-up,
+.christmas .promise,
+.christmas .record,
+.christmas .switch,
+.christmas .seg,
+.christmas .peek-btn,
+.christmas .try { position: relative; }
+
+/* Keep rounded inner media while letting plush top snowbanks sit cleanly above .detail and .price-card */
+.christmas .detail { position: relative; overflow: visible; }
+.christmas .detail .shot { border-radius: 25px 25px 0 0; }
+.christmas .price-card { overflow: visible; }
+
+/* Comfortable breathing room for thicker snowbanks on big boxes & stacked controls */
+.christmas .legend { margin-bottom: 42px; }
+.christmas .mm-controls { row-gap: 26px; }
+.christmas .heads-up { margin-top: 52px; }
+.christmas .promises { row-gap: 40px; }
+.christmas .mm-note { margin-top: 28px; }
+.christmas .try { margin-top: 14px; }
+
+.xmas-snow {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  text-decoration: none;
+  z-index: 6;
+  opacity: 0;
+  filter: drop-shadow(0 2px 3.5px rgba(9, 8, 13, 0.36));
+}
+.christmas .xmas-snow > svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas .snowfall { display: none; }
+  .xmas-snow { opacity: 1 !important; }
+}
+
+/* Christmas holiday polish: steady menu-bar fairy lights (clear of the notch), candy-cane tag accents, and a Holiday Pressing vinyl & wrapped sleeve in #price. */
+.xmas-lights { display: none; position: fixed; top: calc(var(--bar) - 2px); left: 0; right: 0; height: 34px; z-index: 47; pointer-events: none; overflow: hidden; }
+.christmas .xmas-lights { display: flex; justify-content: space-between; align-items: flex-start; }
+.xmas-strand { width: calc(50% - 140px); min-width: 0; height: 34px; }
+@media (max-width: 820px) { .xmas-strand { width: calc(50% - 108px); } }
+@media (max-width: 640px) { .xmas-lights { display: none !important; } }
+
+/* Tiny candy-cane stripe on section tags */
+.christmas .tag::before { width: 22px; height: 3px; border-radius: 99px; opacity: 0.92; background: repeating-linear-gradient(-45deg, #D93848 0 3px, #FFF7F5 3px 6px); }
+
+/* Festive Holiday Pressing vinyl, evergreen gift-wrapped sleeve & wax-seal ornament sticker in #price */
+.christmas .price-card { background: radial-gradient(ellipse 60% 70% at 0% 100%, color-mix(in srgb, var(--brand) 16%, transparent), transparent 70%), radial-gradient(ellipse 52% 60% at 100% 0%, rgba(46, 155, 96, 0.14), transparent 70%), var(--card); }
+.christmas .art .lp {
+  background:
+    conic-gradient(from 210deg, transparent 0deg, rgba(255, 224, 185, 0.18) 22deg, transparent 60deg, transparent 180deg, rgba(255, 210, 170, 0.12) 202deg, transparent 240deg),
+    radial-gradient(circle closest-side, transparent 35%, rgba(255, 225, 190, 0.12) 35.5%, transparent 37%, transparent 96.5%, rgba(255, 220, 185, 0.24) 97%, transparent 99%),
+    repeating-radial-gradient(circle, rgba(255, 190, 185, 0.08) 0 1px, transparent 1px 3px),
+    radial-gradient(circle closest-side, #6D1223, #360711 68%, #1C0308);
+  box-shadow: 0 22px 44px -14px rgba(0, 0, 0, 0.85), 0 0 24px -8px rgba(217, 54, 71, 0.35);
+}
+.christmas .art .lp::before {
+  background:
+    radial-gradient(circle closest-side, #FDE6B0 0 64%, transparent 65%),
+    repeating-conic-gradient(from 0deg, #D93848 0deg 15deg, #FFF7F4 15deg 30deg);
+  box-shadow: inset 0 0 0 2px rgba(40, 8, 12, 0.3);
+}
+.christmas .sleeve-art {
+  background:
+    radial-gradient(ellipse 72% 58% at 50% 112%, rgba(217, 56, 72, 0.44), transparent 70%),
+    radial-gradient(ellipse 64% 52% at 50% 12%, rgba(242, 201, 107, 0.22), transparent 70%),
+    linear-gradient(168deg, #164030, #0C251C 58%, #071510);
+  box-shadow: 0 34px 70px -24px rgba(0, 0, 0, 0.88), inset 0 0 0 1px rgba(245, 220, 165, 0.16);
+}
+/* Diagonal gold & candy-cane holiday pressing corner sash on the sleeve */
+.christmas .sleeve-art .holiday-sash {
+  display: block;
+  position: absolute;
+  top: 16px;
+  right: -34px;
+  width: 138px;
+  padding: 5px 0;
+  text-align: center;
+  transform: rotate(38deg);
+  background: repeating-linear-gradient(-45deg, #C82838 0 6px, #A91D2C 6px 12px);
+  border-block: 1px solid rgba(253, 230, 155, 0.55);
+  color: #FFF6E0;
+  font: 600 9px/1 var(--mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+.holiday-sash { display: none; }
+.christmas .sticker {
+  background:
+    radial-gradient(circle at 34% 28%, #E6394B, #B81D30 62%, #7D0F1E);
+  color: #FFF7EB;
+  box-shadow:
+    0 14px 28px -10px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 2.5px rgba(253, 230, 155, 0.7),
+    0 0 0 3px rgba(255, 250, 245, 0.14);
+}
+.christmas .sticker::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px dashed rgba(253, 230, 155, 0.65);
+  pointer-events: none;
+}
+.christmas .sticker .holly { display: block; position: absolute; top: -11px; left: 50%; transform: translateX(-50%) rotate(8deg); width: 34px; height: 20px; pointer-events: none; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45)); }
+.sticker .holly { display: none; }
+
+/* Subtle cranberry holiday pressing tint on the rising outro record */
+.christmas .outro::before {
+  background:
+    radial-gradient(circle closest-side, transparent 33%, rgba(255, 224, 185, 0.08) 33.5%, transparent 35%),
+    repeating-radial-gradient(circle, rgba(255, 196, 190, 0.045) 0 1px, transparent 1px 4px),
+    radial-gradient(circle closest-side, #2A0B12, #0E070A 96%, transparent 97%);
+}
+
+/* Christmas extras. Let it snow: the ShawNotch menu switches the falling snow off (the drifts stay, and stop building). */
+.snow-off .snowfall { display: none; }
+/* A snowy vignette round the window: frost gathered at the edges, most in the bottom corners. Still, under the falling snow and the menu bar, and never in the way of a click. */
+.snow-vignette { display: none; position: fixed; inset: 0; z-index: 44; pointer-events: none; }
+.christmas .snow-vignette { display: block;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% 42%, transparent 58%, rgba(226, 238, 255, 0.16) 78%, rgba(236, 244, 255, 0.42) 100%),
+    radial-gradient(44% 32% at 0 100%, rgba(244, 248, 255, 0.5), rgba(244, 248, 255, 0.16) 50%, transparent 78%),
+    radial-gradient(44% 32% at 100% 100%, rgba(244, 248, 255, 0.5), rgba(244, 248, 255, 0.16) 50%, transparent 78%),
+    radial-gradient(26% 22% at 0 0, rgba(244, 248, 255, 0.26), transparent 72%),
+    radial-gradient(26% 22% at 100% 0, rgba(244, 248, 255, 0.26), transparent 72%);
+  -webkit-mask: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), var(--frost-grain) 0 0 / 180px 180px; mask: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), var(--frost-grain) 0 0 / 180px 180px; }
+@media (max-width: 640px) { .christmas .snow-vignette { opacity: 0.7; } }
+/* Frost in the corners of the MacBook screens: still, and clear of the notch. */
+.christmas .mac-screen::before, .christmas .desktop::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background:
+    radial-gradient(24% 34% at 0 0, rgba(236, 244, 255, 0.5), rgba(236, 244, 255, 0.16) 45%, transparent),
+    radial-gradient(20% 30% at 100% 0, rgba(236, 244, 255, 0.42), rgba(236, 244, 255, 0.13) 45%, transparent),
+    radial-gradient(18% 26% at 0 100%, rgba(236, 244, 255, 0.36), rgba(236, 244, 255, 0.1) 45%, transparent),
+    radial-gradient(26% 36% at 100% 100%, rgba(236, 244, 255, 0.48), rgba(236, 244, 255, 0.15) 45%, transparent);
+  -webkit-mask: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--frost-grain) 0 0 / 180px 180px; mask: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), var(--frost-grain) 0 0 / 180px 180px; }
+:root { --frost-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -0.6'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E"); }
+.christmas .mac-screen > .mac-notch { z-index: 4; }
+/* The menu bar's drifts stay under the notch (layer 2 in the menu bar), which opens over the Download button. */
+.christmas .menubar .xmas-snow { z-index: 1; }
+.mac-notch .cal-live { position: relative; z-index: 1; flex: 0 0 340px; width: 340px; height: 152px; }
+.mac-notch .cal-live > .drawer { left: 0; opacity: 1; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -924,9 +1084,39 @@ footer nav a:hover { color: var(--ink); }
     const day = new Date();
     if (day.getMonth() === 11 || (day.getMonth() === 0 && day.getDate() <= 6) || new URLSearchParams(location.search).has('christmas'))
       document.documentElement.classList.add('christmas');
+    // The snow can be switched off from the ShawNotch menu, and this browser remembers.
+    try { if (localStorage.getItem('shawnotch.snow') === '0') document.documentElement.classList.add('snow-off'); } catch {}
   })();
 </script>
+<div class="snow-vignette" aria-hidden="true"></div>
 <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+<div class="xmas-lights" aria-hidden="true">
+  <svg class="xmas-strand" viewBox="0 0 460 34" preserveAspectRatio="none">
+    <defs>
+      <filter id="bulb-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <path d="M0 1 Q115 22 230 5 Q345 20 460 2" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <g filter="url(#bulb-glow)">
+      <circle cx="52" cy="11" r="3.4" fill="#FDE68A"/>
+      <circle cx="118" cy="15" r="3.4" fill="#F06A6D"/>
+      <circle cx="184" cy="11" r="3.2" fill="#5ED192"/>
+      <circle cx="258" cy="10" r="3.4" fill="#FDE68A"/>
+      <circle cx="332" cy="14" r="3.4" fill="#7CD4FD"/>
+      <circle cx="404" cy="10" r="3.2" fill="#F06A6D"/>
+    </g>
+  </svg>
+  <svg class="xmas-strand" viewBox="0 0 460 34" preserveAspectRatio="none">
+    <path d="M0 2 Q115 20 230 5 Q345 22 460 1" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+    <g filter="url(#bulb-glow)">
+      <circle cx="56" cy="10" r="3.2" fill="#5ED192"/>
+      <circle cx="128" cy="14" r="3.4" fill="#FDE68A"/>
+      <circle cx="202" cy="10" r="3.4" fill="#F06A6D"/>
+      <circle cx="276" cy="11" r="3.2" fill="#7CD4FD"/>
+      <circle cx="342" cy="15" r="3.4" fill="#FDE68A"/>
+      <circle cx="408" cy="11" r="3.4" fill="#5ED192"/>
+    </g>
+  </svg>
+</div>
 <script>
   // The flakes: fewer on a phone. Each falls on its own loop, started
   // partway through so the page opens with snow already in the air.
@@ -945,6 +1135,318 @@ footer nav a:hover { color: var(--ink); }
         ` --sway: ${((random() - 0.5) * 50).toFixed(0)}px; --drift: ${((random() - 0.35) * 70).toFixed(0)}px;`;
       field.append(flake);
     }
+
+    // Exact-contour Option A snow sculptor: traces every box & pill's true rounded border-radius
+    // y(x) = R - sqrt(R^2 - dx^2) so snow hugs curved pill sides & rounded corners at EVERY stage
+    // of accumulation (0% -> 100%) without ever sticking out like a flat rectangle.
+    const makeRng = seed => {
+      let s = (seed + 0x9E3779B9) >>> 0;
+      s ^= s >>> 16; s = Math.imul(s, 0x85EBCA6B) >>> 0;
+      s ^= s >>> 13; s = Math.imul(s, 0xC2B2AE35) >>> 0;
+      s ^= s >>> 16;
+      if (!s) s = 1;
+      const next = () => {
+        s ^= s << 13; s >>>= 0;
+        s ^= s >>> 17;
+        s ^= s << 5; s >>>= 0;
+        return s / 4294967295;
+      };
+      return { next, range: (lo, hi) => lo + (hi - lo) * next() };
+    };
+
+    const f1 = v => v.toFixed(1);
+
+    const boxSurface = (x, w, r) => {
+      const effR = Math.min(r, w * 0.5);
+      if (effR <= 0.5) return { y: 0, cosT: 1 };
+      if (x < effR) {
+        const u = (effR - x) / effR;
+        const cosT = Math.sqrt(Math.max(0, 1 - u * u));
+        return { y: effR * (1 - cosT), cosT };
+      }
+      if (x > w - effR) {
+        const u = (x - (w - effR)) / effR;
+        const cosT = Math.sqrt(Math.max(0, 1 - u * u));
+        return { y: effR * (1 - cosT), cosT };
+      }
+      return { y: 0, cosT: 1 };
+    };
+
+    const smoothChain = (pts, moveFirst) => {
+      if (pts.length < 3) return '';
+      let s = (moveFirst ? 'M' : ' L') + f1(pts[0][0]) + ',' + f1(pts[0][1]);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const mx = (pts[i][0] + pts[i + 1][0]) * 0.5;
+        const my = (pts[i][1] + pts[i + 1][1]) * 0.5;
+        s += ` Q${f1(pts[i][0])},${f1(pts[i][1])} ${f1(mx)},${f1(my)}`;
+      }
+      const last = pts[pts.length - 1];
+      return s + ` L${f1(last[0])},${f1(last[1])}`;
+    };
+
+    const createSnowModel = ({ w, radius, rise, hang, archetype, seed, centerCalm }) => {
+      const rng = makeRng(seed);
+      const effR = Math.min(radius, w * 0.49);
+      const xPad = Math.max(2, effR * rng.range(0.11, 0.16));
+      const xStart = xPad, xEnd = w - xPad, span = Math.max(16, xEnd - xStart);
+      const samples = Math.max(34, Math.min(110, Math.round(span / 6)));
+
+      const numPillows = Math.max(2, Math.round(span / (w < 240 ? 60 : 105)));
+      const pillows = Array.from({ length: numPillows }, (_, i) => {
+        const u = (i + rng.range(0.24, 0.76)) / numPillows;
+        return {
+          cx: xStart + u * span,
+          sig: (span / numPillows) * rng.range(0.32, 0.48),
+          amp: rng.range(0.46, 0.94)
+        };
+      });
+
+      const innerL = Math.max(xStart + 16, effR + 6);
+      const innerR = Math.min(xEnd - 16, w - effR - 6);
+      const drips = [];
+      if (hang >= 4 && !centerCalm && innerR > innerL + 22) {
+        const count = w < 230 ? 1 : (w < 580 ? 2 : 3);
+        for (let i = 0; i < count; i++) {
+          const du = (i + rng.range(0.22, 0.78)) / count;
+          drips.push({
+            cx: innerL + du * (innerR - innerL),
+            sig: rng.range(8.5, 14),
+            amp: rng.range(0.85, 1.35)
+          });
+        }
+      }
+
+      const archEnv = u => {
+        switch (archetype % 5) {
+          case 0: return 1.18 - 0.44 * u;
+          case 1: return 0.72 + 0.46 * u;
+          case 2: return 0.74 + 0.44 * Math.sin(u * Math.PI);
+          case 3: return 1.10 - 0.36 * Math.sin(u * Math.PI);
+          default: return 0.85 + 0.30 * Math.cos((u - 0.28) * Math.PI * 2);
+        }
+      };
+
+      const xs = [], surfY = [], topFull = [], botFull = [];
+      let maxSurf = 0;
+      for (let i = 0; i <= samples; i++) {
+        const t = i / samples;
+        const x = xStart + t * span;
+        const { y: sy, cosT } = boxSurface(x, w, effR);
+        if (sy > maxSurf) maxSurf = sy;
+
+        const sinPi = Math.sin(t * Math.PI);
+        const slope = Math.pow(cosT, 1.25) * Math.pow(sinPi, 0.52);
+
+        let hNorm = 0.44;
+        for (let p = 0; p < pillows.length; p++) {
+          const d = (x - pillows[p].cx) / pillows[p].sig;
+          hNorm += 0.56 * pillows[p].amp * Math.exp(-0.5 * d * d);
+        }
+        let env = archEnv(t);
+        if (centerCalm) env *= 0.55 + 0.50 * Math.pow(Math.abs(t * 2 - 1), 0.88);
+        const hUp = rise * Math.min(1.12, hNorm * env) * slope;
+
+        let lip = (centerCalm ? hang * 0.34 : hang * 0.38) * (0.85 + 0.25 * Math.sin(t * Math.PI * (numPillows + 1)));
+        for (let dr = 0; dr < drips.length; dr++) {
+          const d = (x - drips[dr].cx) / drips[dr].sig;
+          lip += hang * 0.82 * drips[dr].amp * Math.exp(-0.5 * d * d);
+        }
+        const hDown = (lip * Math.pow(cosT, 1.7) + 1.1) * Math.pow(sinPi, 0.65);
+
+        xs.push(x); surfY.push(sy); topFull.push(hUp); botFull.push(hDown);
+      }
+
+      const originY = rise * 1.16 + 3;
+      const totalH = originY + maxSurf + hang * 1.45 + 4;
+      return { w, xs, surfY, topFull, botFull, originY, totalH };
+    };
+
+    const snowBoxes = [];
+
+    const updateSnowBox = (item, acc) => {
+      const m = item.model;
+      const n = m.xs.length;
+      const topPts = new Array(n);
+      const botRev = new Array(n);
+      const bScale = Math.min(1, acc * 1.14);
+      for (let i = 0; i < n; i++) {
+        const sy = m.originY + m.surfY[i];
+        topPts[i] = [m.xs[i], sy - m.topFull[i] * acc];
+        botRev[n - 1 - i] = [m.xs[i], sy + m.botFull[i] * bScale];
+      }
+      item.bodyPath.setAttribute('d', smoothChain(topPts, true) + smoothChain(botRev, false) + ' Z');
+
+      const i0 = Math.max(1, Math.floor(n * 0.11));
+      const i1 = Math.min(n - 2, Math.floor(n * 0.89));
+      if (i1 > i0 + 2) {
+        const hiPts = [];
+        for (let i = i0; i <= i1; i++) hiPts.push([topPts[i][0], topPts[i][1] + 1.3 * acc]);
+        item.hiPath.setAttribute('d', smoothChain(hiPts, true));
+        item.hiPath.setAttribute('stroke-width', f1(Math.max(0.7, 1.6 * acc)));
+      }
+    };
+
+    const mountAllSnow = () => {
+      if (!document.getElementById('xmas-snow-defs')) {
+        document.body.insertAdjacentHTML('beforeend',
+          `<svg id="xmas-snow-defs" width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">` +
+          `<defs><linearGradient id="xmas-snow-grad" x1="0" y1="0" x2="0" y2="1">` +
+          `<stop offset="0%" stop-color="#FFFFFF"/><stop offset="64%" stop-color="#EEF5FD"/><stop offset="100%" stop-color="#C2DAF2"/>` +
+          `</linearGradient></defs></svg>`);
+      }
+
+      const openDetail = document.querySelector('.detail.is-open');
+      const openDetailW = openDetail?.offsetWidth || 560;
+      const openDetailH = openDetail?.offsetHeight || 440;
+
+      const groups = [
+        { sel: '.showcase',    rise: 36, hang: 5.0, calm: true,  fallbackW: 1120, fallbackH: 380, radiusOverride: 30 },
+        { sel: '.laptop',      rise: 32, hang: 5.0, calm: true,  fallbackW: 980,  fallbackH: 620 },
+        { sel: '.price-card',  rise: 40, hang: 12,  calm: false, fallbackW: 1100, fallbackH: 480 },
+        { sel: '.detail',      rise: 30, hang: 2.5, calm: true,  fallbackW: openDetailW, fallbackH: openDetailH },
+        { sel: '.promise',     rise: 30, hang: 9.5, calm: false, fallbackW: 360,  fallbackH: 210 },
+        { sel: '.heads-up',    rise: 25, hang: 7.0, calm: false, fallbackW: 720,  fallbackH: 96 },
+        { sel: '.mm-note',     rise: 16, hang: 5.0, calm: false, fallbackW: 440,  fallbackH: 68 },
+        { sel: '.button',      rise: 15, hang: 6.5, calm: false, fallbackW: 195,  fallbackH: 52 },
+        { sel: '.record',      rise: 13, hang: 5.5, calm: false, fallbackW: 185,  fallbackH: 58 },
+        { sel: '.part',        rise: 12, hang: 4.5, calm: false, fallbackW: 165,  fallbackH: 58 },
+        { sel: '.switch',      rise: 12, hang: 5.0, calm: false, fallbackW: 230,  fallbackH: 44 },
+        { sel: '.seg',         rise: 12, hang: 5.0, calm: false, fallbackW: 250,  fallbackH: 44 },
+        { sel: '.peek-btn',    rise: 11, hang: 4.5, calm: false, fallbackW: 145,  fallbackH: 38 },
+        { sel: '.try',         rise: 12, hang: 5.0, calm: false, fallbackW: 180,  fallbackH: 38 },
+        { sel: '.mb-download', rise: 4,  hang: 3.0, calm: false, fallbackW: 84,   fallbackH: 26 }
+      ];
+
+      let globalIdx = 1;
+      const svgNS = 'http://www.w3.org/2000/svg';
+
+      const buildForItem = item => {
+        const { el, cfg, seed, arch } = item;
+        const cs = getComputedStyle(el);
+        const bwL = parseFloat(cs.borderLeftWidth) || 0;
+        const bwR = parseFloat(cs.borderRightWidth) || 0;
+        const bwT = parseFloat(cs.borderTopWidth) || 0;
+        const rawW = el.offsetWidth || cfg.fallbackW;
+        const rawH = el.offsetHeight || cfg.fallbackH;
+        const cssR = cfg.radiusOverride ?? (parseFloat(cs.borderTopLeftRadius) || 14);
+        const trueR = Math.min(cssR, rawH * 0.5, rawW * 0.5);
+
+        const model = createSnowModel({
+          w: rawW,
+          radius: trueR,
+          rise: cfg.rise,
+          hang: cfg.hang,
+          archetype: arch,
+          seed,
+          centerCalm: cfg.calm
+        });
+        item.model = model;
+        item.cap.style.left = `${-bwL}px`;
+        item.cap.style.right = `${-bwR}px`;
+        item.cap.style.top = `${-(model.originY + bwT)}px`;
+        item.cap.style.height = `${model.totalH.toFixed(1)}px`;
+        item.svg.setAttribute('viewBox', `0 0 ${f1(model.w)} ${f1(model.totalH)}`);
+      };
+
+      groups.forEach(cfg => {
+        document.querySelectorAll(cfg.sel).forEach((el, localIdx) => {
+          if (el.querySelector(':scope > .xmas-snow')) return;
+          const seed = globalIdx * 7919 + localIdx * 104729 + 31337;
+          const arch = (localIdx + globalIdx * 2) % 5;
+
+          const cap = document.createElement('ins');
+          cap.className = 'xmas-snow';
+          cap.setAttribute('aria-hidden', 'true');
+
+          const svg = document.createElementNS(svgNS, 'svg');
+          svg.setAttribute('preserveAspectRatio', 'none');
+          const bodyPath = document.createElementNS(svgNS, 'path');
+          bodyPath.setAttribute('fill', 'url(#xmas-snow-grad)');
+          const hiPath = document.createElementNS(svgNS, 'path');
+          hiPath.setAttribute('fill', 'none');
+          hiPath.setAttribute('stroke', '#FFFFFF');
+          hiPath.setAttribute('stroke-linecap', 'round');
+          hiPath.setAttribute('opacity', '0.92');
+          svg.append(bodyPath, hiPath);
+          cap.appendChild(svg);
+          el.appendChild(cap);
+
+          const rng = makeRng(seed ^ 0x5A5A5A);
+          const item = {
+            el, cfg, seed, arch, cap, svg, bodyPath, hiPath, model: null,
+            lag: rng.range(0.0, 0.045),
+            curve: rng.range(0.82, 0.96),
+            lastAcc: -1
+          };
+          buildForItem(item);
+          snowBoxes.push(item);
+          globalIdx++;
+        });
+      });
+
+      let currentGlobalT = 0;
+      const applyGlobalT = gt => {
+        currentGlobalT = gt;
+        for (let i = 0; i < snowBoxes.length; i++) {
+          const b = snowBoxes[i];
+          const localT = Math.max(0, Math.min(1, (gt - b.lag) / (1 - b.lag)));
+          const acc = Math.pow(localT, b.curve);
+          if (acc <= 0.002) {
+            b.cap.style.opacity = '0';
+            continue;
+          }
+          b.cap.style.opacity = Math.min(1, acc * 4.2).toFixed(3);
+          if (Math.abs(acc - b.lastAcc) >= 0.006 || acc === 1) {
+            b.lastAcc = acc;
+            updateSnowBox(b, acc);
+          }
+        }
+      };
+
+      const instantFull = matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        new URLSearchParams(location.search).has('fullsnow');
+
+      if (instantFull) {
+        applyGlobalT(1);
+      } else {
+        const delayMs = 250;      // Starts catching frost within half a second of entering
+        const durationMs = 46000; // Builds smoothly over ~46s to lush Option A pillows, then locks
+        let t0 = performance.now(), lastFrame = t0;
+        let lastTick = 0;
+        const step = now => {
+          // With the snow switched off (ShawNotch menu, Let it snow), the drifts stop building.
+          if (document.documentElement.classList.contains('snow-off')) t0 += now - lastFrame;
+          lastFrame = now;
+          const elapsed = now - t0 - delayMs;
+          if (elapsed <= 0) {
+            requestAnimationFrame(step);
+            return;
+          }
+          const gt = Math.min(1, elapsed / durationMs);
+          if (now - lastTick >= 50 || gt === 1) {
+            lastTick = now;
+            applyGlobalT(gt);
+          }
+          if (gt < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+
+      // Keep curved corner geometry locked onto boxes if the window is resized
+      let lastWinW = innerWidth, resizeTimer = 0;
+      addEventListener('resize', () => {
+        if (Math.abs(innerWidth - lastWinW) < 8) return;
+        lastWinW = innerWidth;
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          snowBoxes.forEach(b => { b.lastAcc = -1; buildForItem(b); });
+          applyGlobalT(currentGlobalT);
+        }, 120);
+      });
+    };
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAllSnow, { once: true });
+    else mountAllSnow();
   })();
 </script>
 
@@ -1302,7 +1804,7 @@ footer nav a:hover { color: var(--ink); }
         </div>
         <button class="track-row" type="button" id="track-glass" aria-expanded="false" aria-controls="detail-glass"><span class="no"><span>A5</span></span><span class="name">Liquid Glass</span><span class="sum">A notch that looks like your widgets</span><span class="fact">Settings</span></button>
         <div class="detail" id="detail-glass" role="region" aria-labelledby="track-glass">
-          <div class="shot wall" style="--poster: url(images/poster-midnight.jpg?v=e570e2e04f)"><div class="pic glass-shot is-glass" style="--w: 544; --pic-tint: rgba(44, 26, 77, 0.5)" data-look="glass" role="img" aria-label="The open notch in Liquid Glass: Now Playing on a tinted glass panel, the light behind it showing through, with a thin light edge along the bottom"><img src="images/notch-playing-clear.png?v=b814ee19e3" alt="" width="544" height="152" loading="lazy"></div></div>
+          <div class="shot wall" data-live="glass" style="--poster: url(images/poster-midnight.jpg?v=e570e2e04f)"><div class="pic glass-shot is-glass" style="--w: 544; --pic-tint: rgba(44, 26, 77, 0.5)" data-look="glass" role="img" aria-label="The open notch in Liquid Glass: Now Playing on a tinted glass panel, the light behind it showing through, with a thin light edge along the bottom"><img src="images/notch-playing-clear.png?v=b814ee19e3" alt="" width="544" height="152" loading="lazy"></div></div>
           <div class="text"><h3>A notch that looks like your widgets</h3><p>Choose Liquid Glass in Settings and the open notch turns to the same glass as macOS's desktop widgets: what's behind it shows through, lighter and darker, in your widget colour, with their soft light edge along the bottom. With Music Mode on, it takes the album's colour the moment your desktop does. Closed, it stays black like the camera, until music plays beside it.</p><button class="try" type="button" data-try="glass">Try it in the notch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
         </div>
         <p class="side"><b>B</b>Side B · Files, camera and calendar</p>
@@ -1328,7 +1830,7 @@ footer nav a:hover { color: var(--ink); }
         </div>
         <button class="track-row" type="button" id="track-both" aria-expanded="false" aria-controls="detail-both"><span class="no"><span>B5</span></span><span class="name">Both drawers</span><span class="sum">The Mirror and the Calendar at once</span><span class="fact">Top middle</span></button>
         <div class="detail" id="detail-both" role="region" aria-labelledby="track-both">
-          <div class="shot wall" style="--poster: url(images/poster-ember.jpg?v=029fb376df)"><div class="pic glass-shot" style="--w: 1224; --pic-tint: rgba(174, 54, 25, 0.5)" role="img" aria-label="The open notch with both drawers out: the Mirror on the left, Now Playing in the middle and the Calendar on the right"><img src="images/notch-mirror.png?v=5a6db79502" data-clear="images/notch-mirror-clear.png?v=f04b913a18" alt="" width="340" height="152" loading="lazy" style="flex-grow: 340"><img src="images/notch-playing.png?v=3f60fdddea" data-clear="images/notch-playing-clear.png?v=b814ee19e3" alt="" width="544" height="152" loading="lazy" style="flex-grow: 544"><img src="images/notch-calendar.png?v=62f41e8685" data-clear="images/notch-calendar-clear.png?v=62aee51cb7" alt="" width="340" height="152" loading="lazy" style="flex-grow: 340"></div></div>
+          <div class="shot wall" data-live="both" style="--poster: url(images/poster-ember.jpg?v=029fb376df)"><div class="pic glass-shot" style="--w: 1224; --pic-tint: rgba(174, 54, 25, 0.5)" role="img" aria-label="The open notch with both drawers out: the Mirror on the left, Now Playing in the middle and the Calendar on the right"><img src="images/notch-mirror.png?v=5a6db79502" data-clear="images/notch-mirror-clear.png?v=f04b913a18" alt="" width="340" height="152" loading="lazy" style="flex-grow: 340"><img src="images/notch-playing.png?v=3f60fdddea" data-clear="images/notch-playing-clear.png?v=b814ee19e3" alt="" width="544" height="152" loading="lazy" style="flex-grow: 544"><img src="images/notch-calendar.png?v=62f41e8685" data-clear="images/notch-calendar-clear.png?v=62aee51cb7" alt="" width="340" height="152" loading="lazy" style="flex-grow: 340"></div></div>
           <div class="text"><h3>The Mirror and the Calendar at once</h3><p>With the notch open, move the pointer off the top middle, where the camera is, and back onto it: both drawers slide out together. Click anywhere in the notch and they stay out, even when you move away or click another app. Come back to the top middle and they slide away again, no click needed.</p><button class="try" type="button" data-try="both">Open them in the notch<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div>
         </div>
       </div>
@@ -1366,8 +1868,8 @@ footer nav a:hover { color: var(--ink); }
       <div class="price-card" data-reveal>
         <div class="art" aria-hidden="true">
           <i class="lp"></i>
-          <div class="sleeve-art"><span class="catalogue">SN–1</span><img src="images/app-icon.png?v=a29d318c1f" alt="" width="256" height="256" loading="lazy"><span class="title">ShawNotch</span><span class="side-no">for Mac</span></div>
-          <div class="sticker"><b>Free</b><span>For now</span></div>
+          <div class="sleeve-art"><span class="catalogue">SN–1</span><span class="holiday-sash">Holiday</span><img src="images/app-icon.png?v=a29d318c1f" alt="" width="256" height="256" loading="lazy"><span class="title">ShawNotch</span><span class="side-no">for Mac</span></div>
+          <div class="sticker"><svg class="holly" viewBox="0 0 36 22" fill="none"><path d="M18 14C13 9 6 8 2 12c4 1 5 4 4 7 4-1 8-1 12-5z" fill="#2E9B60" stroke="#134229" stroke-width="1"/><path d="M18 14c5-5 12-6 16-2-4 1-5 4-4 7-4-1-8-1-12-5z" fill="#39B26F" stroke="#134229" stroke-width="1"/><circle cx="16.5" cy="13.5" r="2.7" fill="#E6394B"/><circle cx="20" cy="13.8" r="2.6" fill="#C92235"/><circle cx="18.2" cy="11" r="2.5" fill="#FF5A6B"/></svg><b>Free</b><span>For now</span></div>
         </div>
         <div class="price-copy">
           <span class="tag">Price</span>
@@ -1520,6 +2022,32 @@ footer nav a:hover { color: var(--ink); }
     { id: 'ember', title: 'Ember Season', artist: 'Marisol Vega', album: 'Ember Season', length: 197, accent: '#F08A5D', raw: '#EF6B31', tint: '#AE3619' },
     { id: 'tide', title: 'Low Tide', artist: 'The Paper Lanterns', album: 'Low Tide', length: 241, accent: '#86A9CC', raw: '#5E86AE', tint: '#0E3A60' },
   ];
+  // At Christmas (1 December to 6 January, or ?christmas), three made-up
+  // winter albums take their places. The page is written with the year-round
+  // ones, so the song menu and the records under the notch swap too.
+  if (document.documentElement.classList.contains('christmas')) {
+    const winter = [
+      { id: 'fireside', title: 'Fireside Waltz', artist: 'The Velvet Pines', album: 'December 25', length: 198, accent: '#F06A6D', raw: '#D93647', tint: '#5E111D' },
+      { id: 'pine', title: 'Midnight Pine', artist: 'Lantern Quartet', album: 'Evergreen Sessions', length: 222, accent: '#5ED192', raw: '#2E9B60', tint: '#0D3E26' },
+      { id: 'frost', title: 'Glacier Nocturne', artist: 'Nordic Echoes', album: 'Winter Glass', length: 174, accent: '#7CD4FD', raw: '#3FA4E8', tint: '#0A3354' },
+    ];
+    const swap = Object.fromEntries(songs.map((s, index) => [s.id, winter[index]]));
+    document.querySelectorAll('[data-action="song"]').forEach(item => {
+      const s = swap[item.dataset.value];
+      item.dataset.value = s.id;
+      item.firstChild.textContent = s.title;
+      item.querySelector('.key').textContent = s.artist;
+    });
+    document.querySelectorAll('.record[data-song]').forEach(button => {
+      const s = swap[button.dataset.song];
+      button.dataset.song = s.id;
+      button.querySelector('img').src = `images/cover-${s.id}.png`;
+      button.querySelector('b').textContent = s.title;
+      button.querySelector('b + span').textContent = s.artist;
+    });
+    ['wall-posterA', 'wall-posterB', 'posterA', 'posterB'].forEach(id => { document.getElementById(id).src = `images/poster-${winter[0].id}.jpg`; });
+    songs.splice(0, songs.length, ...winter);
+  }
   const player = { index: 0, playing: false, shuffle: false, repeat: 'off', volume: 0.64, musicMode: false };
   let elapsedAt = 81, since = performance.now() / 1000;
   const song = () => songs[player.index];
@@ -2967,13 +3495,32 @@ footer nav a:hover { color: var(--ink); }
 
   // MARK: The Calendar: Saturday 10 October 2026, 21:26, the evening ShawNotch began
 
-  const nowMinutes = 21 * 60 + 26, today = 10;
-  // October 2026: the 4th is a Sunday.
+  // At Christmas it's Saturday 19 December 2026 instead, at the same time, with a
+  // winter week of events (the menu bar's clock says so too).
+  const winterCalendar = root.classList.contains('christmas');
+  const nowMinutes = 21 * 60 + 26, today = winterCalendar ? 19 : 10;
+  const monthName = winterCalendar ? 'December' : 'October';
+  // October 2026: the 4th is a Sunday. December 2026: the 6th is.
   const weekdayNames = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
-  const weekdayOf = day => (day + 3) % 7;
-  // Nine days, centred on the one picked, as far as October goes.
+  const weekdayOf = day => (day + (winterCalendar ? 1 : 3)) % 7;
+  // Nine days, centred on the one picked, as far as the month goes.
   const stripAround = day => Array.from({ length: 9 }, (_, i) => Math.min(31, Math.max(9, day)) - 4 + i);
-  const events = {
+  const events = winterCalendar ? {
+    16: [{ title: 'Office party', start: 18 * 60, end: 21 * 60, color: '#FF375F' }],
+    18: [{ title: 'Wrap presents', start: 20 * 60, end: 21 * 60, color: '#30D158' }],
+    19: [
+      { title: 'Carol concert', start: 19 * 60 + 30, end: 22 * 60, color: '#FF9F0A' },
+      { title: 'Call with Grandma', start: 22 * 60, end: 22 * 60 + 30, color: '#0A84FF', join: true },
+      { title: 'Mince pies and a film', start: 23 * 60 + 15, end: 23 * 60 + 59, color: '#FF375F' },
+    ],
+    20: [{ title: 'Christmas market', start: 11 * 60, end: 15 * 60, color: '#64D2FF' }],
+    22: [{ title: 'Pick up the tree', start: 17 * 60 + 30, end: 18 * 60, color: '#30D158' }],
+    24: [{ title: 'Christmas Eve', allDay: true, color: '#FF375F' }],
+    25: [
+      { title: 'Christmas Day', allDay: true, color: '#FF375F' },
+      { title: 'Christmas lunch', start: 13 * 60, end: 15 * 60, color: '#FF9F0A' },
+    ],
+  } : {
     7: [{ title: 'Gym', start: 7 * 60, end: 8 * 60, color: '#30D158' }],
     9: [{ title: 'Haircut', start: 18 * 60, end: 18 * 60 + 45, color: '#BF5AF2' }],
     10: [
@@ -2987,6 +3534,11 @@ footer nav a:hover { color: var(--ink); }
   };
   let selected = today, scrolled = 0, adding = false, freshEvent = null;
   const calendar = $('calendar');
+  if (winterCalendar) {
+    calendar.querySelector('.month').textContent = 'Dec';
+    document.querySelectorAll('.mb-clock, .mac-bar > span:last-child').forEach(clock => { clock.innerHTML = 'Sat 19 Dec&nbsp;&nbsp;21:26'; });
+    document.querySelector('.mb-clock').title = 'Saturday 19 December 2026, 21:26';
+  }
   const hhmm = minutes => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`;
   function when(event, day) {
     const span = event.allDay ? 'all day' : `${hhmm(event.start)}–${hhmm(event.end)}`;
@@ -3004,7 +3556,7 @@ footer nav a:hover { color: var(--ink); }
       button.type = 'button';
       button.className = 'day' + (day === today ? ' today' : '') + ((events[day] || []).length ? ' has' : '');
       button.setAttribute('aria-pressed', String(day === selected));
-      button.setAttribute('aria-label', `${weekdayNames[weekdayOf(day)]} ${day} October`);
+      button.setAttribute('aria-label', `${weekdayNames[weekdayOf(day)]} ${day} ${monthName}`);
       button.innerHTML = `<small>${weekdayNames[weekdayOf(day)]}</small><span>${String(day).padStart(2, '0')}</span><i></i>`;
       button.addEventListener('click', () => { selected = day; scrolled = 0; adding = false; renderCalendar(); });
       return button;
@@ -4128,6 +4680,41 @@ footer nav a:hover { color: var(--ink); }
     place(shot, replica, 'wide', 544);
   }
 
+  function hexToTint(hex, alpha = 0.52) {
+    const clean = hex.replace('#', '');
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  const songWalls = [];
+  function glassLive(shot) {
+    const page = mirror(stage.querySelector('.page.np'));
+    page.querySelector('[data-part="arm"]').classList.add('arm-swing');
+    seekable(page.querySelector('[data-part="np-line"]'));
+    const replica = make('div', 'replica np-live is-glass');
+    replica.appendChild(page);
+    dress(replica, 544, 152, { always: true });
+    place(shot, replica, 'glass-live', 544);
+    songWalls.push({ shot, target: replica });
+  }
+
+  function bothLive(shot) {
+    const leftImg = Object.assign(document.createElement('img'), { src: 'images/notch-mirror.png?v=5a6db79502', alt: '', width: 340, height: 152 });
+    leftImg.dataset.clear = 'images/notch-mirror-clear.png?v=f04b913a18';
+    const page = mirror(stage.querySelector('.page.np'));
+    page.querySelector('[data-part="arm"]').classList.add('arm-swing');
+    seekable(page.querySelector('[data-part="np-line"]'));
+    const rightImg = Object.assign(document.createElement('img'), { src: 'images/notch-calendar.png?v=62f41e8685', alt: '', width: 340, height: 152 });
+    rightImg.dataset.clear = 'images/notch-calendar-clear.png?v=62aee51cb7';
+    const replica = make('div', 'replica both-replica');
+    replica.append(leftImg, page, rightImg);
+    dress(replica, 1224, 152);
+    place(shot, replica, 'both-live', 1224);
+    songWalls.push({ shot, target: replica });
+  }
+
   function volume(shot) {
     const replica = make('div', 'replica band-live');
     replica.appendChild(mirror(stage.querySelector('.np .band')));
@@ -4142,6 +4729,9 @@ footer nav a:hover { color: var(--ink); }
   function closedNotch(shot) {
     const replica = make('div', 'replica closed-live');
     const shape = make('div', 'notch-shape');
+    const glassBg = make('i', 'glass-bg');
+    glassBg.setAttribute('aria-hidden', 'true');
+    shape.appendChild(glassBg);
     const wings = make('div', 'wings-live');
     const mini = make('div', 'mini disc spins');
     const canvas = Object.assign(make('canvas', ''), { width: 84, height: 54 });
@@ -4161,14 +4751,28 @@ footer nav a:hover { color: var(--ink); }
     live.frame.appendChild(note);
     const context = canvas.getContext('2d');
     context.scale(3, 3);
-    closed = Object.assign(live, { shape, mini, context, wingsTimer: 0 });
+    closed = Object.assign(live, { shape, glassBg, mini, context, wingsTimer: 0 });
+  }
+
+  const maskUrl = (w, h, path) =>
+    `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${w} ${h}' preserveAspectRatio='none'><path d='${path}' fill='#000'/></svg>`)}")`;
+
+  function applyMask(element, w, h, path) {
+    const url = maskUrl(w, h, path);
+    element.style.clipPath = 'none';
+    element.style.webkitMaskImage = url;
+    element.style.maskImage = url;
+    element.style.webkitMaskSize = '100% 100%';
+    element.style.maskSize = '100% 100%';
+    element.style.webkitMaskRepeat = 'no-repeat';
+    element.style.maskRepeat = 'no-repeat';
   }
 
   // The copies' records turn with the notch's own. A copy that's hidden and
   // shown again starts its turn from the top, so it's put back in step.
   const spinOf = element => element.getAnimations().find(animation => animation.animationName === 'spin');
   function syncSpins() {
-    requestAnimationFrame(() => [[$('disc'), '.np-live .disc'], [$('mini-disc'), '.closed-live .mini']].forEach(([original, selector]) => {
+    requestAnimationFrame(() => [[$('disc'), '.np-live .disc, .both-replica .disc, .mac-notch .disc'], [$('mini-disc'), '.closed-live .mini']].forEach(([original, selector]) => {
       const from = spinOf(original);
       document.querySelectorAll(selector).forEach(copy => {
         const to = spinOf(copy);
@@ -4184,9 +4788,19 @@ footer nav a:hover { color: var(--ink); }
       live.replica.classList.toggle('paused', !playing);
       live.frame.classList.toggle('is-paused', !playing);
     });
+    const macNotch = document.querySelector('.mac-notch');
+    if (macNotch) macNotch.classList.toggle('paused', !playing);
+    songWalls.forEach(({ shot, target }) => {
+      shot.style.setProperty('--poster', `url(images/poster-${notch.song.id}.jpg)`);
+      target.style.setProperty('--pic-tint', hexToTint(notch.song.tint, 0.52));
+    });
     if (!closed) return;
     closed.mini.style.setProperty('--cover', `url(images/cover-${notch.song.id}.png)`);
-    closed.shape.style.clipPath = `path('${playing ? notch.path(0, 273, 32, 6, 6.5) : notch.path(44, 185, 32, 6, 6.5)}')`;
+    const closedPath = playing ? notch.path(0, 273, 32, 6, 6.5) : notch.path(44, 185, 32, 6, 6.5);
+    applyMask(closed.shape, 273, 32, closedPath);
+    closed.glassBg.style.left = playing ? '6px' : '50px';
+    closed.glassBg.style.right = playing ? '6px' : '50px';
+    closed.glassBg.style.borderRadius = '0 0 6.5px 6.5px';
     // In Liquid Glass the closed notch stays black over the bare camera,
     // and turns glass with the music beside it.
     closed.shape.classList.toggle('is-glass', playing && notch.look === 'glass');
@@ -4239,21 +4853,25 @@ footer nav a:hover { color: var(--ink); }
   // `w` by `h` points; `cut: false` keeps its own shape (the volume bars' strip).
   function dress(element, w, h, { closed = false, always = false, cut = true } = {}) {
     const top = closed ? 6 : 8, bottom = closed ? 6.5 : 32;
+    const path = notch.path(0, w, h, top, bottom);
     if (cut) {
       element.classList.add('cut');
-      new ResizeObserver(() => {
-        // In points for the copies, which are scaled as a whole; in pixels for the pictures.
-        const k = element.clientWidth / w;
-        if (k > 0) element.style.clipPath = `path('${notch.path(0, w * k, h * k, top * k, bottom * k)}')`;
-      }).observe(element);
+      applyMask(element, w, h, path);
+      const glassBg = make('i', 'glass-bg');
+      glassBg.setAttribute('aria-hidden', 'true');
+      glassBg.style.setProperty('--g-inset', `${(top / w * 100).toFixed(3)}%`);
+      glassBg.style.setProperty('--g-brx', `${(bottom / (w - top * 2) * 100).toFixed(3)}%`);
+      glassBg.style.setProperty('--g-bry', `${(bottom / h * 100).toFixed(3)}%`);
+      element.prepend(glassBg);
     }
     if (cut && !closed) {
+      const clipId = `pic-clip-${pictures.length}`;
       const rim = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      const path = notch.path(0, w, h, top, bottom);
       rim.setAttribute('class', 'pic-rim');
       rim.setAttribute('viewBox', `0 0 ${w} ${h}`);
       rim.setAttribute('aria-hidden', 'true');
-      rim.innerHTML = `<rect x="0" y="${h - 6.5}" width="${w}" height="7.5" fill="url(#rim-glow)"/>` +
+      rim.innerHTML = `<defs><clipPath id="${clipId}"><path d="${path}"/></clipPath></defs>` +
+        `<rect x="0" y="${h - 6.5}" width="${w}" height="7.5" fill="url(#rim-glow)" clip-path="url(#${clipId})"/>` +
         `<path d="${path}" fill="none" stroke="url(#pic-rim-fade)" stroke-width="2" stroke-opacity="0.118"/>` +
         `<path d="${path}" fill="none" stroke="url(#pic-rim-fade)" stroke-width="1" stroke-opacity="0.153"/>`;
       element.appendChild(rim);
@@ -4272,12 +4890,67 @@ footer nav a:hover { color: var(--ink); }
     });
   }
   // The feature pictures; the notch's own small `.pic` icons aren't ones.
-  document.querySelectorAll('.shot .pic').forEach(element => dress(element,
+  document.querySelectorAll('.shot:not([data-live]) .pic').forEach(element => dress(element,
     parseFloat(element.style.getPropertyValue('--w')), parseFloat(element.style.getPropertyValue('--h')) || 152,
     { closed: element.dataset.notch === 'closed', always: element.dataset.look === 'glass' }));
-  dress(document.querySelector('.mac-notch'), 1224, 152);
 
-  const builders = { playing: nowPlaying, closed: closedNotch, volume };
+  // MARK: Christmas extras: the snow switch and the MacBook's December calendar
+
+  if (document.documentElement.classList.contains('christmas')) {
+    const root = document.documentElement;
+    // The MacBook's Calendar: a copy of the notch's own, so it shows the same
+    // December week as the menu bar's clock. Kept in step as the notch's changes.
+    const calendarPicture = document.querySelector('.mac-notch img[src*="notch-calendar"]');
+    if (calendarPicture) {
+      const holder = make('div', 'cal-live');
+      holder.setAttribute('aria-hidden', 'true');
+      holder.inert = true;
+      const copyCalendar = () => {
+        const twin = calendar.cloneNode(true);
+        twin.removeAttribute('id');
+        twin.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+        holder.replaceChildren(twin);
+      };
+      copyCalendar();
+      let queued = false;
+      new MutationObserver(() => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(() => { queued = false; copyCalendar(); });
+      }).observe(calendar, { subtree: true, childList: true, attributes: true, characterData: true });
+      calendarPicture.replaceWith(holder);
+    }
+
+    // Let it snow, in the ShawNotch menu: off puts the falling snow away (the
+    // drifts stay where they are), and this browser remembers.
+    const snowItem = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Let it snow' });
+    snowItem.setAttribute('role', 'menuitemcheckbox');
+    snowItem.dataset.action = 'snow';
+    const showSnow = () => snowItem.setAttribute('aria-checked', String(!root.classList.contains('snow-off')));
+    showSnow();
+    $('menu-app').querySelectorAll('hr')[1].before(document.createElement('hr'), snowItem);
+    snowItem.addEventListener('click', () => {
+      const off = root.classList.toggle('snow-off');
+      try { localStorage.setItem('shawnotch.snow', off ? '0' : '1'); } catch {}
+      showSnow();
+    });
+  }
+
+  // Hero MacBook showcase: swap static Midnight Drive PNG for a live synced Now Playing copy
+  const macNotch = document.querySelector('.mac-notch');
+  if (macNotch) {
+    const midImg = macNotch.querySelector('img[src*="notch-playing"]');
+    if (midImg) {
+      const liveMid = mirror(stage.querySelector('.page.np'));
+      liveMid.querySelector('[data-part="arm"]').classList.add('arm-swing');
+      seekable(liveMid.querySelector('[data-part="np-line"]'));
+      liveMid.querySelectorAll('.wedge').forEach(adjustable);
+      midImg.replaceWith(liveMid);
+    }
+    dress(macNotch, 1224, 152);
+  }
+
+  const builders = { playing: nowPlaying, closed: closedNotch, volume, glass: glassLive, both: bothLive };
   document.querySelectorAll('.shot[data-live]').forEach(shot => builders[shot.dataset.live](shot));
   renderLive();
   run();
