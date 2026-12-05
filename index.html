@@ -186,6 +186,10 @@ p { margin: 0; }
 .disc { border-radius: 50%; background: #121212 var(--cover, none) center / cover no-repeat; overflow: hidden; transition: opacity 0.25s ease, transform 0.25s ease; }
 .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, #000 0 10.9%, rgba(255, 255, 255, 0.22) 10.9% 16.4%, transparent 16.4% 53.3%, rgba(0, 0, 0, 0.16) 53.3% 54.7%, transparent 54.7% 65.3%, rgba(0, 0, 0, 0.16) 65.3% 66.7%, transparent 66.7% 77.3%, rgba(0, 0, 0, 0.16) 77.3% 78.7%, transparent 78.7% 80%, rgba(255, 255, 255, 0.1) 80% 81.8%, rgba(0, 0, 0, 0.8) 81.8% 100%); }
 .disc.big { position: absolute; left: 29px; top: 16px; width: 110px; height: 110px; }
+/* The notch's record (1.9.2): black vinyl with fine grooves, the cover as a round label 72% across, a small spindle hole and a faint lip. The mini record keeps the cover-filled look above. */
+.disc.big { background: #0e0e0e; }
+.disc.big::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: #292929 var(--cover, none) center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.disc.big::after { background: radial-gradient(circle closest-side, #000 0 4.5%, rgba(255, 255, 255, 0.35) 4.5% 6.8%, transparent 6.8% 76.8%, rgba(255, 255, 255, 0.09) 76.8% 78.2%, transparent 78.2% 79.5%, rgba(255, 255, 255, 0.055) 79.5% 80.5%, transparent 80.5% 83%, rgba(255, 255, 255, 0.055) 83% 84%, transparent 84% 86.5%, rgba(255, 255, 255, 0.055) 86.5% 87.5%, transparent 87.5% 89.5%, rgba(255, 255, 255, 0.055) 89.5% 90.5%, transparent 90.5% 93%, rgba(255, 255, 255, 0.055) 93% 94%, transparent 94% 96%, rgba(255, 255, 255, 0.055) 96% 97%, transparent 97% 98.6%, rgba(255, 255, 255, 0.14) 98.6% 100%); }
 .disc.changing { opacity: 0; transform: scale(0.9); }
 :is(.stage, .replica, .mac-notch).paused .spins { animation-play-state: paused; }
 #arm, .replica .arm-swing, .mac-notch .arm-swing { transform-box: view-box; transform-origin: 152px 20px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -231,9 +235,8 @@ p { margin: 0; }
 .controls .mode[aria-pressed="true"] { opacity: 1; color: var(--accent); }
 .controls .mode .one { display: none; }
 .controls .mode[data-repeat="one"] .one { display: block; }
-.controls .play { width: 34px; height: 34px; background: #fff; color: #000; }
-.controls .play:hover { background: #fff; transform: scale(1.06); }
-.controls .play svg { width: 16px; height: 16px; }
+.controls .play { width: 34px; height: 34px; }
+.controls .play svg { width: 26px; height: 26px; }
 .controls .play .pause-icon, :is(.stage, .replica, .mac-notch).paused .controls .play .play-icon { display: block; }
 .controls .play .play-icon, :is(.stage, .replica, .mac-notch).paused .controls .play .pause-icon { display: none; }
 
@@ -1851,7 +1854,7 @@ footer nav a:hover { color: var(--ink); }
       <div class="figures" data-reveal aria-label="ShawNotch in numbers">
         <div><b>1%</b><span>CPU while music plays</span></div>
         <div><b>40<small> MB</small></b><span>of memory while music plays</span></div>
-        <div><b>8.9<small> MB</small></b><span>download</span></div>
+        <div><b>9<small> MB</small></b><span>download</span></div>
         <div><b>7.5<small> rpm</small></b><span>the record's speed</span></div>
       </div>
       <p class="footnote">Measured with ShawNotch 1.8.3 on a 14-inch MacBook Pro with Apple silicon, with Music Mode on and the notch closed: 0.9% CPU and 39 MB of memory while a song plays, and 37 MB with it paused; a download coming in adds about 0.5%. Opening the notch adds some memory, kept while ShawNotch runs, and the Mirror's camera uses more while it's open, some of it until you quit. Measured with 1.8.0: Liquid Glass adds about 2 MB, and no measurable work for macOS, which draws the glass. Measured with 1.7.29: Clean Desktop's Spinning Vinyl, 2.6% and 63 MB; the Idle Curtain, while it's up, 2% and 97 MB. Your numbers will vary.</p>
@@ -1885,7 +1888,7 @@ footer nav a:hover { color: var(--ink); }
             <a class="button primary" href="https://github.com/shawnotch/shawnotch/releases/latest/download/ShawNotch.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download free</a>
             <span class="button" aria-disabled="true">Buy · Coming soon</span>
           </div>
-          <p class="note">ShawNotch 1.9.1 · macOS 14 or later (Music Mode's icon colours need macOS 26 or later). Sold through Paddle, our reseller, which handles payment and tax.</p>
+          <p class="note">ShawNotch 1.9.2 · macOS 14 or later (Music Mode's icon colours need macOS 26 or later). Sold through Paddle, our reseller, which handles payment and tax.</p>
         </div>
       </div>
     </div>
@@ -4355,7 +4358,7 @@ footer nav a:hover { color: var(--ink); }
     const { action, value } = item.dataset;
     // Like the app's: it answers in the menu, which stays open to say so.
     if (action === 'updates') {
-      item.textContent = "You're up to date: 1.9.1";
+      item.textContent = "You're up to date: 1.9.2";
       setTimeout(() => { item.textContent = 'Check for Updates…'; }, 2500);
       return;
     }

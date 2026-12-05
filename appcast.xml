@@ -3,19 +3,21 @@
     <channel>
         <title>ShawNotch</title>
         <item>
-            <title>1.9.1</title>
-            <pubDate>Fri, 27 Nov 2026 00:01:18 +0000</pubDate>
+            <title>1.9.2</title>
+            <pubDate>Sat, 05 Dec 2026 21:55:24 +0000</pubDate>
             <link>https://shawnotch.com</link>
-            <sparkle:version>10901</sparkle:version>
-            <sparkle:shortVersionString>1.9.1</sparkle:shortVersionString>
+            <sparkle:version>10902</sparkle:version>
+            <sparkle:shortVersionString>1.9.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>What's new in ShawNotch 1.9.1</h2>
+            <description><![CDATA[<h2>What's new in ShawNotch 1.9.2</h2>
 <ul>
-<li>Getting ready for launch: licence keys now come from ShawNotch's own licence server, with Paddle handling payment. ShawNotch is still free to use, and nothing changes for you until it goes on sale.</li>
-<li>Signed with a renewed Apple certificate. Your permissions for the camera, calendars and Spotify carry over.</li>
+<li>Shuffle and repeat now work with Apple Music, including repeat one. The first press asks once for permission to control Music.</li>
+<li>Clicking shuffle or repeat quickly no longer leaves the buttons showing a different mode from your player.</li>
+<li>A new record in the notch: black vinyl with the album cover as its label, perfectly round for every cover.</li>
+<li>Simpler playback controls: a plain play/pause button, like macOS's own.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/shawnotch/shawnotch/releases/download/v1.9.1/ShawNotch-1.9.1.zip" length="8124570" type="application/octet-stream" sparkle:edSignature="CLfvX6oIIJVGGe8I3skjxpxsHPHxfAWjR8HZKGYtQYTKkcBAJkdmKNLBFKpmVuTqoDRY11sxhfoX1OZABH1WCA=="/>
+            <enclosure url="https://github.com/shawnotch/shawnotch/releases/download/v1.9.2/ShawNotch-1.9.2.zip" length="8210637" type="application/octet-stream" sparkle:edSignature="ELlVym7KU2z538+i/e1xHUj7MnFCwUbNlf09QhJXTzPqJDJMp0TTucHOtzILMh9ZPtN9m90acJYHuF2yu/wwDA=="/>
         </item>
     </channel>
 </rss>
