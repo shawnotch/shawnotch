@@ -511,17 +511,17 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 .day.today.has i { background: #FF375F; }
 .day[aria-pressed="true"] span { font-size: 22px; font-weight: 700; color: #fff; }
 .events { position: absolute; left: 16px; right: 16px; top: 92px; display: grid; gap: 5px; }
-.event { display: flex; align-items: center; gap: 8px; height: 20px; white-space: nowrap; }
+.event { display: flex; align-items: center; gap: 8px; min-width: 0; height: 20px; white-space: nowrap; }
 .event.new { animation: flash 1.2s ease; }
 @keyframes flash { 0%, 40% { background: rgba(255, 111, 174, 0.22); } 100% { background: transparent; } }
 .event .bar { flex: none; width: 3px; height: 14px; border-radius: 1.5px; }
 .event b { font: 600 12px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
-.event span { overflow: hidden; text-overflow: ellipsis; font: 400 11px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255, 255, 255, 0.55); }
+.event span { min-width: 0; flex-shrink: 100; overflow: hidden; text-overflow: ellipsis; font: 400 11px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255, 255, 255, 0.55); }
 .event .join { margin-left: auto; flex: none; display: flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #fff; color: #000; font: 600 10px/14px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
 .event .join svg { width: 11px; height: 11px; fill: #000; }
 .event .join:hover { transform: scale(1.05); }
 .nothing { font: 400 11px/20px -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255, 255, 255, 0.45); }
-.more { position: absolute; right: 16px; bottom: 6px; font: 600 10px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255, 255, 255, 0.45); }
+.more { position: absolute; right: 30px; bottom: 6px; font: 600 10px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: rgba(255, 255, 255, 0.45); }
 .more:hover { color: #fff; }
 .quick { position: absolute; left: 16px; right: 16px; top: 94px; display: none; gap: 4px; }
 .calendar.adding .quick { display: grid; }
@@ -703,10 +703,10 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 
 /* MARK: Everything else, as a record's track list: a side A and a side B, and a listening post beside them */
 .tracklist { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); column-gap: clamp(28px, 5vw, 64px); align-items: start; margin-top: 56px; }
-.side, .track-row { grid-column: 1; }
-.side { display: flex; align-items: center; gap: 12px; padding: 22px 0 12px; font: 500 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
-.side:first-child { padding-top: 0; }
-.side b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-hi); font: 700 12px/1 var(--display); letter-spacing: 0; color: var(--ink); }
+p.side, .track-row { grid-column: 1; }
+p.side { display: flex; align-items: center; gap: 12px; padding: 22px 0 12px; font: 500 12px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+p.side:first-child { padding-top: 0; }
+p.side b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-hi); font: 700 12px/1 var(--display); letter-spacing: 0; color: var(--ink); }
 .track-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; grid-template-areas: "no name fact" "no sum fact"; align-items: baseline; column-gap: 14px; row-gap: 4px; width: 100%; padding: 16px 16px 16px 14px; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; text-align: left; cursor: pointer; transition: background-color 0.25s ease; }
 .track-row:hover { background: rgba(255, 255, 255, 0.025); }
 .track-row .no { grid-area: no; font: 500 13px/1.6 var(--mono); color: var(--faint); }
@@ -771,8 +771,8 @@ button.head-box svg { width: 7.5px; height: 7.5px; stroke: rgba(255, 255, 255, 0
 .pic.is-glass, .mac-notch.is-glass, .replica.is-glass:not(.band-live), .closed-live .notch-shape.is-glass { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; -webkit-mask-image: none !important; mask-image: none !important; clip-path: none !important; }
 .replica.band-live.is-glass { background: var(--glass-tint, rgba(26, 26, 28, 0.5)); -webkit-backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); backdrop-filter: blur(18px) saturate(1.7) brightness(0.62); }
 .pic.is-glass:not(.cut) { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.34), inset 0 -6px 7px -6px rgba(255, 255, 255, 0.14); }
-/* The widgets' light edge along the open notch's bottom, as the notch at the top draws it (.rim). */
-.pic-rim { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; mix-blend-mode: plus-lighter; pointer-events: none; display: none; }
+/* The widgets' light edge along the open notch's bottom, as the notch at the top draws it (.rim). No blend mode: one here keeps the glass beside it from blurring what's behind. */
+.pic-rim { position: absolute; left: 0; top: 0; z-index: 2; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: none; }
 .is-glass > .pic-rim { display: block; }
 .detail .text { display: grid; justify-items: start; gap: 10px; padding: 26px 28px 28px; }
 .detail h3 { font-size: clamp(1.45rem, 2.2vw, 1.8rem); font-weight: 750; line-height: 1.1; letter-spacing: -0.025em; }
@@ -1071,6 +1071,9 @@ footer nav a:hover { color: var(--ink); }
 .christmas .menubar .xmas-snow { z-index: 1; }
 .mac-notch .cal-live { position: relative; z-index: 1; flex: 0 0 340px; width: 340px; height: 152px; }
 .mac-notch .cal-live > .drawer { left: 0; opacity: 1; transition: none; }
+/* The features list's Calendar: the same copy, drawn at 340 by 152 points and scaled to its frame (a replica, so the page's own button styles stay off it). */
+.pic.side .cal-live { z-index: 1; width: 340px; height: 152px; }
+.pic.side .cal-live > .drawer { left: 0; opacity: 1; transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -4683,14 +4686,6 @@ footer nav a:hover { color: var(--ink); }
     place(shot, replica, 'wide', 544);
   }
 
-  function hexToTint(hex, alpha = 0.52) {
-    const clean = hex.replace('#', '');
-    const r = parseInt(clean.slice(0, 2), 16);
-    const g = parseInt(clean.slice(2, 4), 16);
-    const b = parseInt(clean.slice(4, 6), 16);
-    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-  }
-
   const songWalls = [];
   function glassLive(shot) {
     const page = mirror(stage.querySelector('.page.np'));
@@ -4700,7 +4695,7 @@ footer nav a:hover { color: var(--ink); }
     replica.appendChild(page);
     dress(replica, 544, 152, { always: true });
     place(shot, replica, 'glass-live', 544);
-    songWalls.push({ shot, target: replica });
+    songWalls.push(shot);
   }
 
   function bothLive(shot) {
@@ -4715,7 +4710,7 @@ footer nav a:hover { color: var(--ink); }
     replica.append(leftImg, page, rightImg);
     dress(replica, 1224, 152);
     place(shot, replica, 'both-live', 1224);
-    songWalls.push({ shot, target: replica });
+    songWalls.push(shot);
   }
 
   function volume(shot) {
@@ -4793,10 +4788,9 @@ footer nav a:hover { color: var(--ink); }
     });
     const macNotch = document.querySelector('.mac-notch');
     if (macNotch) macNotch.classList.toggle('paused', !playing);
-    songWalls.forEach(({ shot, target }) => {
-      shot.style.setProperty('--poster', `url(images/poster-${notch.song.id}.jpg)`);
-      target.style.setProperty('--pic-tint', hexToTint(notch.song.tint, 0.52));
-    });
+    // The poster follows the song; the glass takes the page's --glass-tint,
+    // as the notch at the top does: grey, or the album's with Music Mode on.
+    songWalls.forEach(shot => shot.style.setProperty('--poster', `url(images/poster-${notch.song.id}.jpg)`));
     if (!closed) return;
     closed.mini.style.setProperty('--cover', `url(images/cover-${notch.song.id}.png)`);
     const closedPath = playing ? notch.path(0, 273, 32, 6, 6.5) : notch.path(44, 185, 32, 6, 6.5);
@@ -4903,8 +4897,10 @@ footer nav a:hover { color: var(--ink); }
     const root = document.documentElement;
     // The MacBook's Calendar: a copy of the notch's own, so it shows the same
     // December week as the menu bar's clock. Kept in step as the notch's changes.
-    const calendarPicture = document.querySelector('.mac-notch img[src*="notch-calendar"]');
-    if (calendarPicture) {
+    // The Calendar track's picture in the features list gets one too, scaled
+    // to fit its frame, so both show the same days and events as the notch.
+    const calendarPictures = document.querySelectorAll('.mac-notch img[src*="notch-calendar"], #detail-calendar .pic img[src*="notch-calendar"]');
+    calendarPictures.forEach(calendarPicture => {
       const holder = make('div', 'cal-live');
       holder.setAttribute('aria-hidden', 'true');
       holder.inert = true;
@@ -4921,8 +4917,16 @@ footer nav a:hover { color: var(--ink); }
         queued = true;
         requestAnimationFrame(() => { queued = false; copyCalendar(); });
       }).observe(calendar, { subtree: true, childList: true, attributes: true, characterData: true });
+      const frame = calendarPicture.closest('.pic.side');
       calendarPicture.replaceWith(holder);
-    }
+      if (frame) {
+        holder.classList.add('replica');
+        holder.removeAttribute('aria-hidden');
+        holder.setAttribute('role', 'img');
+        holder.setAttribute('aria-label', 'The Calendar: this week, today\u2019s events, and a Join button for a video call');
+        new ResizeObserver(() => holder.style.setProperty('--k', String(frame.clientWidth / 340))).observe(frame);
+      }
+    });
 
     // Let it snow, in the ShawNotch menu: off puts the falling snow away (the
     // drifts stay where they are), and this browser remembers.
