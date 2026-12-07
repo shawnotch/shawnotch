@@ -3,21 +3,21 @@
     <channel>
         <title>ShawNotch</title>
         <item>
-            <title>1.9.2</title>
-            <pubDate>Sat, 05 Dec 2026 21:55:24 +0000</pubDate>
+            <title>1.9.3</title>
+            <pubDate>Mon, 07 Dec 2026 23:50:39 +0000</pubDate>
             <link>https://shawnotch.com</link>
-            <sparkle:version>10902</sparkle:version>
-            <sparkle:shortVersionString>1.9.2</sparkle:shortVersionString>
+            <sparkle:version>10903</sparkle:version>
+            <sparkle:shortVersionString>1.9.3</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>What's new in ShawNotch 1.9.2</h2>
+            <description><![CDATA[<h2>What's new in ShawNotch 1.9.3</h2>
 <ul>
-<li>Shuffle and repeat now work with Apple Music, including repeat one. The first press asks once for permission to control Music.</li>
-<li>Clicking shuffle or repeat quickly no longer leaves the buttons showing a different mode from your player.</li>
-<li>A new record in the notch: black vinyl with the album cover as its label, perfectly round for every cover.</li>
-<li>Simpler playback controls: a plain play/pause button, like macOS's own.</li>
+<li>The record has a bigger cover label, with light on the vinyl that stays still as it turns, in the notch and in Clean Desktop's Spinning Vinyl.</li>
+<li>If shuffle or repeat can't work because ShawNotch isn't allowed to control Spotify or Music, the notch now says so, with a button to the right setting.</li>
+<li>Settings now tells you when ShawNotch can't hear your music, so React to the sound isn't just guessing.</li>
+<li>Quitting ShawNotch while a full-screen app is in front no longer leaves the Dock hidden.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/shawnotch/shawnotch/releases/download/v1.9.2/ShawNotch-1.9.2.zip" length="8210637" type="application/octet-stream" sparkle:edSignature="ELlVym7KU2z538+i/e1xHUj7MnFCwUbNlf09QhJXTzPqJDJMp0TTucHOtzILMh9ZPtN9m90acJYHuF2yu/wwDA=="/>
+            <enclosure url="https://github.com/shawnotch/shawnotch/releases/download/v1.9.3/ShawNotch-1.9.3.zip" length="8290687" type="application/octet-stream" sparkle:edSignature="RLecmWIsEZ7bdr/cOsq0afGdx2E1NjD1JPoyP4Ob/8i5+rlGNJ5uGCCd5uLqIVrd8/U7mm4lPJ4xfbGPDsPdAQ=="/>
         </item>
     </channel>
 </rss>

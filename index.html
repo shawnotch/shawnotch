@@ -186,10 +186,12 @@ p { margin: 0; }
 .disc { border-radius: 50%; background: #121212 var(--cover, none) center / cover no-repeat; overflow: hidden; transition: opacity 0.25s ease, transform 0.25s ease; }
 .disc::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle closest-side, #000 0 10.9%, rgba(255, 255, 255, 0.22) 10.9% 16.4%, transparent 16.4% 53.3%, rgba(0, 0, 0, 0.16) 53.3% 54.7%, transparent 54.7% 65.3%, rgba(0, 0, 0, 0.16) 65.3% 66.7%, transparent 66.7% 77.3%, rgba(0, 0, 0, 0.16) 77.3% 78.7%, transparent 78.7% 80%, rgba(255, 255, 255, 0.1) 80% 81.8%, rgba(0, 0, 0, 0.8) 81.8% 100%); }
 .disc.big { position: absolute; left: 29px; top: 16px; width: 110px; height: 110px; }
-/* The notch's record (1.9.2): black vinyl with fine grooves, the cover as a round label 72% across, a small spindle hole and a faint lip. The mini record keeps the cover-filled look above. */
+/* The notch's record (1.9.3): the cover as a big round label 86% across, in a thin ring of black vinyl with fine grooves, a small spindle hole and a faint lip. The mini record keeps the cover-filled look above. */
 .disc.big { background: #0e0e0e; }
-.disc.big::before { content: ""; position: absolute; inset: 14%; border-radius: 50%; background: #292929 var(--cover, none) center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
-.disc.big::after { background: radial-gradient(circle closest-side, #000 0 4.5%, rgba(255, 255, 255, 0.35) 4.5% 6.8%, transparent 6.8% 76.8%, rgba(255, 255, 255, 0.09) 76.8% 78.2%, transparent 78.2% 79.5%, rgba(255, 255, 255, 0.055) 79.5% 80.5%, transparent 80.5% 83%, rgba(255, 255, 255, 0.055) 83% 84%, transparent 84% 86.5%, rgba(255, 255, 255, 0.055) 86.5% 87.5%, transparent 87.5% 89.5%, rgba(255, 255, 255, 0.055) 89.5% 90.5%, transparent 90.5% 93%, rgba(255, 255, 255, 0.055) 93% 94%, transparent 94% 96%, rgba(255, 255, 255, 0.055) 96% 97%, transparent 97% 98.6%, rgba(255, 255, 255, 0.14) 98.6% 100%); }
+.disc.big::before { content: ""; position: absolute; inset: 7%; border-radius: 50%; background: #292929 var(--cover, none) center / cover no-repeat; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35); }
+.disc.big::after { background: radial-gradient(circle closest-side, #000 0 4.5%, rgba(255, 255, 255, 0.35) 4.5% 6.8%, transparent 6.8% 86.6%, rgba(255, 255, 255, 0.09) 86.6% 88%, transparent 88% 90.8%, rgba(255, 255, 255, 0.055) 90.8% 91.6%, transparent 91.6% 92.8%, rgba(255, 255, 255, 0.055) 92.8% 93.6%, transparent 93.6% 94.8%, rgba(255, 255, 255, 0.055) 94.8% 95.6%, transparent 95.6% 96.8%, rgba(255, 255, 255, 0.055) 96.8% 97.6%, transparent 97.6% 98.6%, rgba(255, 255, 255, 0.14) 98.6% 100%); }
+/* Light on the vinyl ring, top right and bottom left, on a layer of its own that stays still while the record turns (VinylSheen). */
+.disc-sheen { position: absolute; left: 29px; top: 16px; width: 110px; height: 110px; border-radius: 50%; pointer-events: none; background: conic-gradient(from 180deg, transparent 0deg, rgba(255, 255, 255, 0.22) 43.2deg, transparent 90deg 180deg, rgba(255, 255, 255, 0.22) 223.2deg, transparent 270deg); -webkit-mask: radial-gradient(circle closest-side, transparent 86%, #000 86%); mask: radial-gradient(circle closest-side, transparent 86%, #000 86%); transition: opacity 0.25s ease; }
 .disc.changing { opacity: 0; transform: scale(0.9); }
 :is(.stage, .replica, .mac-notch).paused .spins { animation-play-state: paused; }
 #arm, .replica .arm-swing, .mac-notch .arm-swing { transform-box: view-box; transform-origin: 152px 20px; transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -1552,10 +1554,11 @@ footer nav a:hover { color: var(--ink); }
               <i class="edge-glow left" aria-hidden="true"></i>
               <i class="edge-glow right" aria-hidden="true"></i>
               <div class="disc big spins" id="disc" aria-hidden="true"></div>
+              <div class="disc-sheen" aria-hidden="true"></div>
               <svg class="arm" width="168" height="132" viewBox="0 0 168 132" aria-hidden="true">
                 <g id="arm">
-                  <line x1="152" y1="20" x2="118" y2="88" stroke="#BDBDBD" stroke-width="2.5" stroke-linecap="round"/>
-                  <rect x="110.5" y="82.5" width="15" height="11" rx="2" fill="#D9D9D9" transform="rotate(116.57 118 88)"/>
+                  <line x1="152" y1="20" x2="124" y2="91" stroke="#BDBDBD" stroke-width="2.5" stroke-linecap="round"/>
+                  <rect x="116.5" y="85.5" width="15" height="11" rx="2" fill="#D9D9D9" transform="rotate(111.52 124 91)"/>
                 </g>
                 <circle cx="152" cy="20" r="6.25" fill="#1C1C1C" stroke="#545454" stroke-width="1.5"/>
                 <circle cx="152" cy="20" r="2.5" fill="#878787"/>
@@ -1645,7 +1648,7 @@ footer nav a:hover { color: var(--ink); }
     </div>
     <p class="meta badges rise"><span>Native Mac app</span><span>1% CPU footprint</span><span>100% local privacy (no analytics)</span></p>
     <p class="meta rise"><span>macOS 14 Sonoma or later</span><span>Apple silicon and Intel</span><span>Notarized by Apple</span></p>
-    <p class="screens rise">Works on every screen: older Macs and external monitors get a floating notch at the top, and you choose which screen it lives on. Ready for the new MacBook Pro with PROLED XDR Display too: the notch floats around its camera like the iPhone's Dynamic Island, and opens with a tap. <button class="see" type="button" data-try="xdr">See it in the notch above</button></p>
+    <p class="screens rise">Works on every screen: older Macs and external monitors get a floating notch at the top, and you choose which screen it lives on. Designed for the new MacBook Pro with PROLED XDR Display too: the notch floats around its camera like the iPhone's Dynamic Island, and opens with a tap. <button class="see" type="button" data-try="xdr">See it in the notch above</button></p>
     <p class="mm-note" id="mm-note" role="status" hidden>Music Mode is on, so this page has taken the album's colours. On your Mac, it's your whole desktop. <a href="#music-mode">See it</a></p>
   </div>
   <figure class="showcase rise" id="showcase">
@@ -1842,7 +1845,7 @@ footer nav a:hover { color: var(--ink); }
       </div>
       <aside class="heads-up" role="note" aria-label="MacBook Pro XDR" data-reveal>
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="15" height="10.5" rx="1.6"/><rect x="8.4" y="5" width="3.2" height="1.5" rx="0.75" fill="currentColor" stroke="none"/><path d="M1 16.5h18"/></svg>
-        <p><b>MacBook Pro with PROLED XDR display.</b> It has a small camera pill instead of a notch. ShawNotch floats around it like the iPhone's Dynamic Island: a pill with the record and the wave beside the camera, opening into a card below it, with a tap or a hover. In Liquid Glass, the card's light edge runs along its top too, above the camera. <button class="see" type="button" data-try="xdr">See it in the notch above</button></p>
+        <p><b>MacBook Pro with PROLED XDR display.</b> It has a small camera pill instead of a notch. ShawNotch is designed to float around it like the iPhone's Dynamic Island: a pill with the record and the wave beside the camera, opening into a card below it, with a tap or a hover. In Liquid Glass, the card's light edge runs along its top too, above the camera. <button class="see" type="button" data-try="xdr">See it in the notch above</button></p>
       </aside>
     </div>
   </section>
@@ -1891,7 +1894,7 @@ footer nav a:hover { color: var(--ink); }
             <a class="button primary" href="https://github.com/shawnotch/shawnotch/releases/latest/download/ShawNotch.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>Download free</a>
             <span class="button" aria-disabled="true">Buy · Coming soon</span>
           </div>
-          <p class="note">ShawNotch 1.9.2 · macOS 14 or later (Music Mode's icon colours need macOS 26 or later). Sold through Paddle, our reseller, which handles payment and tax.</p>
+          <p class="note">ShawNotch 1.9.3 · macOS 14 or later (Music Mode's icon colours need macOS 26 or later). Sold through Paddle, our reseller, which handles payment and tax.</p>
         </div>
       </div>
     </div>
@@ -1907,7 +1910,7 @@ footer nav a:hover { color: var(--ink); }
       <div class="faq-list" data-reveal>
         <details><summary>Is ShawNotch free?</summary><p>For now, yes: every feature, with no licence needed. When it goes on sale, it will cost $11.99 once, and you'll get 14 more days free before it asks for a licence. Settings → Licence shows which it is.</p></details>
         <details><summary>Does my Mac need a notch?</summary><p>No. On a Mac without one, ShawNotch draws a small pill at the top of the screen that opens the same way. The same goes for an external monitor. With the lid open, Settings → General → Show the notch on puts it in the MacBook's notch, on the main display, or on whichever screen you're using.</p></details>
-        <details><summary>Does it work on the MacBook Pro with PROLED XDR Display?</summary><p>Yes. Its camera sits in a small cutout instead of a notch, so ShawNotch floats around it as a pill, like the iPhone's Dynamic Island, with the record and the equalizer at its ends. It opens below the camera, and on the touchscreen a tap opens it, a tap anywhere else closes it, and a tap at its left or right edge slides out the Mirror or the Calendar.</p></details>
+        <details><summary>Does it work on the MacBook Pro with PROLED XDR Display?</summary><p>It's designed for it. Its camera sits in a small cutout instead of a notch, so ShawNotch floats around it as a pill, like the iPhone's Dynamic Island, with the record and the equalizer at its ends. It opens below the camera, and on the touchscreen a tap opens it, a tap anywhere else closes it, and a tap at its left or right edge slides out the Mirror or the Calendar. It hasn't been tried on a real one yet, so if anything looks wrong on yours, please write to support@shawnotch.com.</p></details>
         <details><summary>Which music apps work?</summary><p>Spotify, Apple Music and other apps that show up in macOS's Now Playing. Spotify's shuffle and repeat work from the notch too. Something playing in a browser shows in the open notch, but Music Mode and the small record leave browsers and videos alone.</p></details>
         <details><summary>What does ShawNotch change on my Mac?</summary><p>While Music Mode is on: macOS's icon, widget and folder colour, and the icon style, which it switches to Tinted so the colour shows. It puts both back when you switch Music Mode off or quit. It doesn't change your wallpaper, except on macOS 14 and 15 if you turn on <b>Use the album as your wallpaper</b> in Settings, which makes the menu bar match the album too. Your own comes back when Music Mode turns off. And while Clean Desktop is on with Music Mode, it turns on the Dock's and the menu bar's "Automatically hide and show", and puts your settings back when either turns off or you quit.</p></details>
         <details><summary>Why isn't it on the App Store?</summary><p>ShawNotch uses parts of macOS the App Store doesn't allow, such as reading what's playing in other apps. It's signed with a Developer ID and notarized by Apple, so it opens like any other app.</p></details>
@@ -4361,7 +4364,7 @@ footer nav a:hover { color: var(--ink); }
     const { action, value } = item.dataset;
     // Like the app's: it answers in the menu, which stays open to say so.
     if (action === 'updates') {
-      item.textContent = "You're up to date: 1.9.2";
+      item.textContent = "You're up to date: 1.9.3";
       setTimeout(() => { item.textContent = 'Check for Updates…'; }, 2500);
       return;
     }
