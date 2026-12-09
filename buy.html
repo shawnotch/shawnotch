@@ -125,7 +125,7 @@ input[type=email] { flex: 1 1 240px; height: 48px; padding: 0 16px; border: 1px 
   const local = ["localhost", "127.0.0.1"].includes(location.hostname);
   const config = local
     ? { environment: "sandbox", token: "test_ba113af41791243d86c69b9a691", price: "pri_01m8bpchg8gp4yy1a6gdmvtth5", server: "https://licence-sandbox.shawnotch.com" }
-    : { environment: "production", token: "", price: "", server: "https://licence.shawnotch.com" };
+    : { environment: "production", token: "live_f2f6a39d263bcaac5ea25eeb5a4", price: "pri_01m9dg0gn8dz6517a57fhg1e6m", server: "https://licence.shawnotch.com" };
   const ready = /^(test|live)_/.test(config.token) && config.price;
   const $ = (id) => document.getElementById(id);
 
